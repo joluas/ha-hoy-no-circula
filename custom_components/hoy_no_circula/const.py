@@ -9,7 +9,7 @@ DOMAIN: Final = "hoy_no_circula"
 
 SOURCE_URL: Final = "https://www.hoy-no-circula.com.mx/hoy"
 USER_AGENT: Final = (
-    "HomeAssistant-HoyNoCircula/1.0 "
+    "HomeAssistant-HoyNoCircula/0.1 "
     "(+https://github.com/joluas/ha-hoy-no-circula; one request per day)"
 )
 REQUEST_TIMEOUT: Final = 30
