@@ -1,0 +1,12 @@
+{
+  "domain": "hoy_no_circula",
+  "name": "Hoy No Circula (CDMX)",
+  "codeowners": ["@joluas"],
+  "config_flow": true,
+  "documentation": "https://github.com/joluas/ha-hoy-no-circula",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/joluas/ha-hoy-no-circula/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

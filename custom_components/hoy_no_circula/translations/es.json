@@ -1,0 +1,96 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Agregar vehículo",
+        "description": "Consulta hoy-no-circula.com.mx una vez al día para este vehículo.",
+        "data": {
+          "name": "Nombre del vehículo",
+          "plate_digit": "Último dígito de la placa (engomado)",
+          "hologram": "Holograma"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Ya existe un vehículo con ese nombre."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Vehículo y horario",
+        "description": "El sitio se consulta una vez por cada hora programada. Las 21:00 detectan contingencias anunciadas para el día siguiente; activa la segunda consulta (p. ej. 05:00) para confirmar en la mañana.",
+        "data": {
+          "plate_digit": "Último dígito de la placa (engomado)",
+          "hologram": "Holograma",
+          "refresh_time": "Hora de consulta diaria",
+          "second_refresh": "Activar segunda consulta diaria",
+          "second_refresh_time": "Hora de la segunda consulta"
+        }
+      }
+    }
+  },
+  "selector": {
+    "plate_digit": {
+      "options": {
+        "0": "0 – Azul",
+        "1": "1 – Verde",
+        "2": "2 – Verde",
+        "3": "3 – Rojo",
+        "4": "4 – Rojo",
+        "5": "5 – Amarillo",
+        "6": "6 – Amarillo",
+        "7": "7 – Rosa",
+        "8": "8 – Rosa",
+        "9": "9 – Azul"
+      }
+    },
+    "hologram": {
+      "options": {
+        "EXENTO": "Exento (eléctrico / híbrido)",
+        "00": "00",
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "F": "Foráneo"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "can_drive_today": {
+        "name": "Circula hoy"
+      },
+      "can_drive_tomorrow": {
+        "name": "Circula mañana"
+      },
+      "contingency_today": {
+        "name": "Contingencia hoy"
+      },
+      "contingency_tomorrow": {
+        "name": "Contingencia mañana"
+      }
+    },
+    "sensor": {
+      "status_today": {
+        "name": "Estado hoy",
+        "state": {
+          "circula": "Circula",
+          "circula_desde_11": "Circula desde las 11:00",
+          "no_circula": "No circula"
+        }
+      },
+      "status_tomorrow": {
+        "name": "Estado mañana",
+        "state": {
+          "circula": "Circula",
+          "circula_desde_11": "Circula desde las 11:00",
+          "no_circula": "No circula"
+        }
+      },
+      "next_restricted_day": {
+        "name": "Próximo día sin circular"
+      }
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add vehicle",
+        "description": "Checks hoy-no-circula.com.mx once a day for this vehicle.",
+        "data": {
+          "name": "Vehicle name",
+          "plate_digit": "Last plate digit (engomado)",
+          "hologram": "Hologram"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "A vehicle with this name already exists."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Vehicle and schedule",
+        "description": "The site is read once per scheduled time. 21:00 catches contingencies announced for the next day; enable the second refresh (e.g. 05:00) to confirm the morning status.",
+        "data": {
+          "plate_digit": "Last plate digit (engomado)",
+          "hologram": "Hologram",
+          "refresh_time": "Daily refresh time",
+          "second_refresh": "Enable a second daily refresh",
+          "second_refresh_time": "Second refresh time"
+        }
+      }
+    }
+  },
+  "selector": {
+    "plate_digit": {
+      "options": {
+        "0": "0 – Azul",
+        "1": "1 – Verde",
+        "2": "2 – Verde",
+        "3": "3 – Rojo",
+        "4": "4 – Rojo",
+        "5": "5 – Amarillo",
+        "6": "6 – Amarillo",
+        "7": "7 – Rosa",
+        "8": "8 – Rosa",
+        "9": "9 – Azul"
+      }
+    },
+    "hologram": {
+      "options": {
+        "EXENTO": "Exento (electric / hybrid)",
+        "00": "00",
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "F": "Foráneo"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "can_drive_today": {
+        "name": "Can drive today"
+      },
+      "can_drive_tomorrow": {
+        "name": "Can drive tomorrow"
+      },
+      "contingency_today": {
+        "name": "Contingency today"
+      },
+      "contingency_tomorrow": {
+        "name": "Contingency tomorrow"
+      }
+    },
+    "sensor": {
+      "status_today": {
+        "name": "Status today",
+        "state": {
+          "circula": "Can drive",
+          "circula_desde_11": "Can drive after 11:00",
+          "no_circula": "Cannot drive"
+        }
+      },
+      "status_tomorrow": {
+        "name": "Status tomorrow",
+        "state": {
+          "circula": "Can drive",
+          "circula_desde_11": "Can drive after 11:00",
+          "no_circula": "Cannot drive"
+        }
+      },
+      "next_restricted_day": {
+        "name": "Next restricted day"
+      }
+    }
+  }
+}
