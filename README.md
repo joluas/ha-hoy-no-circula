@@ -1,3 +1,5 @@
+<img src="custom_components/hoy_no_circula/brand/icon.png" width="96" align="right" alt="">
+
 # Hoy No Circula (CDMX) for Home Assistant
 
 Tells you whether your car can drive today and tomorrow under CDMX / Edomex "Hoy No Circula", including environmental contingencies (Doble Hoy No Circula).
